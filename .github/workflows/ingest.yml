@@ -3,7 +3,7 @@ on:
   schedule:
    -cron: '30,40,50 11 * * *'
    -cron: '0,10,20,30 12 * * *'
-  workflowdispatch:
+  workflowd_ispatch:
 jobs:
  ingest:
    runs-on: ubuntu-latest
