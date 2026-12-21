@@ -10,20 +10,25 @@ def run() -> None:
     repo.init_db()
 
     client = RoutingClient()
-    metrics = client.fetch_live_travel_time(
+    metrics_list = client.fetch_live_travel_times(
         origin=settings.origin_coords,
-        destination=settings.destination_coords,
+        destination=settings.destination_coords,    
     )
 
-    saved = repo.save_record(
-        route_label=settings.route_label,
-        origin=settings.origin_coords,
-        destination= settings.destination_coords,
-        travel_time_sec=metrics.travel_time_seconds,
-        travel_delay_sec = metrics.traffic_delay_seconds,
-        distance_m = metrics.distance_meters,
-    )
-    logger.info("ingest_job_completed",record_id =saved.id)
+    saved_ids: list[int] = []
+    for metrics in metrics_list:
+        saved = repo.save_record(
+            route_label=settings.route_label,
+            route_variant=metrics.route_variant,
+            origin=settings.origin_coords,
+            destination=settings.destination_coords,
+            travel_time_sec=metrics.travel_time_seconds,
+            traffic_delay_sec=metrics.traffic_delay_seconds,
+            distance_m=metrics.distance_meters,
+        )
+        saved_ids.append(saved.id)
+
+    logger.info("ingest_job_completed", saved_record_ids=saved_ids)
 
 if __name__ == "__main__":
     run()

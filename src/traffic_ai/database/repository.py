@@ -25,18 +25,20 @@ class TrafficRepository:
     def save_record(
             self,
             route_label: str,
+            route_variant: str,
             origin:str,
             destination:str,
             travel_time_sec:int,
-            travel_delay_sec:int,
+            traffic_delay_sec:int,
             distance_m:int,
     ) -> TravelTimeRecord:
         record = TravelTimeRecord(
             route_label = route_label,
+            route_variant=route_variant,
             origin_coords=origin,
             destination_coords = destination,
             travel_time_seconds = travel_time_sec,
-            traffic_delay_seconds = travel_delay_sec,
+            traffic_delay_seconds = traffic_delay_sec,
             distance_meters = distance_m,
         )
         with self.SessionLocal() as session:

@@ -17,7 +17,9 @@ class AlertEmailer:
 
             <h3>Today — {report.today_forecast.date_label}</h3>
             <ul>
+            <li><strong>Recommended Route:</strong> {report.today_forecast.recommended_route}</li>
               <li><strong>Expected Duration:</strong> {report.today_forecast.expected_duration_minutes}</li>
+              <li><strong>Time Saved:</strong> {report.today_forecast.time_saved_vs_alternate}</li>
               <li><strong>Congestion Level:</strong> {report.today_forecast.congestion_level}</li>
               <li><strong>Best Departure:</strong> {report.today_forecast.best_departure_window}</li>
               <li><strong>Insight:</strong> {report.today_forecast.reasoning}</li>
@@ -25,7 +27,9 @@ class AlertEmailer:
 
             <h3>Tomorrow — {report.tomorrow_forecast.date_label}</h3>
             <ul>
+            <li><strong>Recommended Route:</strong> {report.tomorrow_forecast.recommended_route}</li>
               <li><strong>Expected Duration:</strong> {report.tomorrow_forecast.expected_duration_minutes}</li>
+              <li><strong>Time Saved:</strong> {report.tomorrow_forecast.time_saved_vs_alternate}</li>
               <li><strong>Congestion Level:</strong> {report.tomorrow_forecast.congestion_level}</li>
               <li><strong>Best Departure:</strong> {report.tomorrow_forecast.best_departure_window}</li>
               <li><strong>Insight:</strong> {report.tomorrow_forecast.reasoning}</li>

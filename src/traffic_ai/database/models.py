@@ -10,6 +10,7 @@ class TravelTimeRecord(Base):
 
     id:Mapped[int] = mapped_column(Integer,primary_key=True,autoincrement=True)
     route_label:Mapped[str] = mapped_column(String(120),nullable=False)
+    route_variant: Mapped[str] = mapped_column(String(64), nullable=False, default="Unknown")
     origin_coords :Mapped[str] =mapped_column(String(64),nullable=False)
     destination_coords:Mapped[str]=mapped_column(String(64),nullable=False)
     travel_time_seconds :Mapped[int] =mapped_column(Integer,nullable=False)
