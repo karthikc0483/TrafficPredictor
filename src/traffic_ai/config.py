@@ -8,8 +8,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    origin_coords: str = Field(...,description="Origin lat,lon,eg:")
-    destination_coords: str = Field(...,description="Destination lat,lon,eg:")
+    origin_coords: str = Field(...,description="Origin 'lat,lon', e.g., '12.9716,77.5946'")
+    destination_coords: str = Field(...,description="Destination 'lat,lon', e.g., '12.9352,77.6245'")
     route_label: str = Field(default="Home to Office")
 
     lookback_days:int = Field(default=30,ge=3,le=90)
@@ -17,14 +17,14 @@ class Settings(BaseSettings):
     interval_end_hour: int = Field(default=18,ge=0,le=23)  #6 PM
     timezone: str = Field(default="Asia/Kolkata")
 
-    databaseurl: SecretStr = Field(...,description="Neon PostgreSQL Connection details")
+    database_url: SecretStr = Field(...,description="Neon PostgreSQL Connection details")
     tomtom_api_key: SecretStr = Field(...,description="TomTom Routing API Key")
     gemini_api_key: SecretStr = Field(...,description="Google Gemini API Key")
     gemini_model: str  = Field(default="gemini-2.5-flash") 
 
     smtp_host: str = Field(default ="smtp.gmail.com")
     smtp_port:int = Field(default =587)
-    smtp_user: int= Field(...)
+    smtp_user: str= Field(...)
     smtp_password: SecretStr = Field(...,description="Gmail App Password")
     alert_recipient_email:str = Field(...)
 

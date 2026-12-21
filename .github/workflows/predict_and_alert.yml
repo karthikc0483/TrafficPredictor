@@ -1,0 +1,27 @@
+name: Daily AI Traffic Forecast & Email Alert
+
+on:
+  schedule:
+    # Runs once daily at 10:30 UTC (4:00 PM IST — 1 hour before commute)
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  predict-and-alert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: Run Prediction & Alert Job
+        env:
+          ORIGIN_COORDS: ${{ secrets.ORIGIN_COORDS }}
+          DESTINATION_COORDS: ${{ secrets.DESTINATION_COORDS }}
+          LOOKBACK_DAYS: "14"
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_RECIPIENT_EMAIL: ${{ secrets.ALERT_RECIPIENT_EMAIL }}
+        run: uv run python -m traffic_ai.jobs.predict_and_alert

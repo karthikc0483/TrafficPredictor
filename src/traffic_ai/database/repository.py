@@ -36,7 +36,7 @@ class TrafficRepository:
             origin_coords=origin,
             destination_coords = destination,
             travel_time_seconds = travel_time_sec,
-            travel_delay_seconds = travel_delay_sec,
+            traffic_delay_seconds = travel_delay_sec,
             distance_meters = distance_m,
         )
         with self.SessionLocal() as session:
