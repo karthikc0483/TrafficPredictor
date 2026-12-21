@@ -1,9 +1,9 @@
 name: Ingest Travel Time (Every 10 min)
 on:
- schedule:
+  schedule:
    -cron: '30,40,50 11 * * *'
    -cron: '0,10,20,30 12 * * *'
- workflowdispatch:
+  workflowdispatch:
 jobs:
  ingest:
    runs-on: ubuntu-latest
