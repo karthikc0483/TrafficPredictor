@@ -1,9 +1,9 @@
 name: Ingest Travel Time (Every 10 mins)
 on:
   schedule:
-   - cron: '20,30,40,50 11 * * 1-5' # 11:20, 11:30, 11:40, 11:50 UTC
-   - cron: '*/10 12 * * 1-5'     # 12:00, 12:10, 12:20, 12:30, 12:40, 12:50 UTC - Every 10 mins on 12
-   - cron: '0,10,20,30 13 * * 1-5' # 13:00, 13:10, 13:20, 13:30 UTC
+   - cron: '20,30,40,50 11 * * 1-5' # 11:20, 11:30, 11:40, 11:50 UTC Mon-Fri
+   - cron: '*/10 12 * * 1-5'     # 12:00, 12:10, 12:20, 12:30, 12:40, 12:50 UTC - Every 10 mins on 12 Mon-Fri
+   - cron: '0,10,20,30 13 * * 1-5' # 13:00, 13:10, 13:20, 13:30 UTC Mon-Fri
   workflow_dispatch:
 jobs:
  ingest:
